@@ -1,0 +1,191 @@
+{
+  "project": "FixIt First - Your Everyday Problem Solver",
+  "problem": "File Will Not Open",
+  "description": "A guided decision tree for identifying common reasons a file cannot be opened, including unsupported formats, incomplete downloads, application issues, security concerns, and file damage.",
+  "common_causes": [
+    "No compatible application installed",
+    "Unsupported or unfamiliar file extension",
+    "Application or device compatibility issue",
+    "Incomplete or failed download",
+    "Untrusted or potentially unsafe file",
+    "Application-specific format support issue",
+    "File corruption, password protection, or access restrictions"
+  ],
+  "start": "Q001",
+  "steps": [
+    {
+      "id": "Q001",
+      "type": "question",
+      "question": "Does an error message appear when you try to open the file?",
+      "yes": "Q002",
+      "no": "Q003"
+    },
+    {
+      "id": "Q002",
+      "type": "question",
+      "question": "Does the message say that no application is available to open this file type?",
+      "yes": "S001",
+      "no": "Q004"
+    },
+    {
+      "id": "Q003",
+      "type": "question",
+      "question": "Does the file appear to have an unfamiliar or unsupported file extension?",
+      "yes": "S002",
+      "no": "Q005"
+    },
+    {
+      "id": "Q004",
+      "type": "question",
+      "question": "Does the same file open on another trusted device or in the application's official viewer?",
+      "yes": "S003",
+      "no": "Q005"
+    },
+    {
+      "id": "Q005",
+      "type": "question",
+      "question": "Is the file size zero or much smaller than you expected?",
+      "yes": "S004",
+      "no": "Q006"
+    },
+    {
+      "id": "Q006",
+      "type": "question",
+      "question": "Did the file come from an email, website, or person you do not fully trust?",
+      "yes": "S005",
+      "no": "Q007"
+    },
+    {
+      "id": "Q007",
+      "type": "question",
+      "question": "Does the file open in its original application but not in another application?",
+      "yes": "S006",
+      "no": "S007"
+    },
+    {
+      "id": "S001",
+      "type": "solution",
+      "title": "Choose a Suitable Application",
+      "cause": "The device may not have an application associated with this file format.",
+      "instructions": [
+        "Check the file extension, such as .pdf, .docx, or .jpg.",
+        "Identify which application normally supports that format.",
+        "Use an application already installed or obtain one from its official source.",
+        "If prompted, choose the appropriate application to open the file.",
+        "Avoid unknown websites that ask you to upload private files just to convert them."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S002",
+      "type": "solution",
+      "title": "Identify the File Type",
+      "cause": "The file extension may be unsupported, missing, or unfamiliar.",
+      "instructions": [
+        "Check the complete file name and extension in the file manager.",
+        "Ask the sender what format the file should be.",
+        "Use an appropriate trusted application for that format.",
+        "Do not randomly rename the extension; changing the name does not convert the file's contents.",
+        "If the extension looks suspicious or unexpected, do not open it."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S003",
+      "type": "solution",
+      "title": "Check the Application or Device",
+      "cause": "The problem may be specific to one application or device.",
+      "instructions": [
+        "If the file opens elsewhere, check whether the original device has a compatible app.",
+        "Update the relevant application from its official source.",
+        "Restart the application and device.",
+        "Check whether the application supports the file's version and format.",
+        "If it still fails, consult the application's official support."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S004",
+      "type": "solution",
+      "title": "Check Whether the File Downloaded Completely",
+      "cause": "A zero-byte or unexpectedly small file may be incomplete.",
+      "instructions": [
+        "Check the file size in the file manager.",
+        "If it was downloaded, check whether the download completed successfully.",
+        "If appropriate, download it again from the original trusted source.",
+        "If it was emailed or shared, ask the sender to verify and resend it.",
+        "Do not overwrite the only copy of an important file."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S005",
+      "type": "solution",
+      "title": "Treat the File as Untrusted",
+      "cause": "Files from unknown sources may be unsafe or disguised as another file type.",
+      "instructions": [
+        "Do not open the file or enable macros or active content.",
+        "Do not bypass security warnings.",
+        "Use the device's built-in security software to scan the file where supported.",
+        "Confirm with the sender through a separate trusted channel that the file is genuine.",
+        "Delete or report the file if it appears suspicious."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S006",
+      "type": "solution",
+      "title": "Use the Correct Application",
+      "cause": "The file may be valid but another application may not support its format.",
+      "instructions": [
+        "Open the file with the application that successfully opened it before.",
+        "Check the application's supported file formats.",
+        "If another format is required, use the original application or a trusted official export feature.",
+        "Keep an unchanged backup of the original file."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S007",
+      "type": "solution",
+      "title": "Check for File Damage or Access Restrictions",
+      "cause": "The file may be damaged, password-protected, or restricted by permissions.",
+      "instructions": [
+        "Check whether the file requires a password or access permission.",
+        "Confirm that you have permission to open it.",
+        "Ask the sender for the correct password or an accessible copy if appropriate.",
+        "If the file may be corrupted, ask for a fresh copy from the original source.",
+        "Avoid uploading confidential files to unknown repair websites."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "Q_VERIFY",
+      "type": "question",
+      "question": "Did the suggested steps resolve the problem?",
+      "yes": "S_RESOLVED",
+      "no": "S_FALLBACK"
+    },
+    {
+      "id": "S_RESOLVED",
+      "type": "solution",
+      "title": "Problem Resolved",
+      "message": "Great! The problem appears to be resolved. Continue using the recommended maintenance practices.",
+      "status": "resolved"
+    },
+    {
+      "id": "S_FALLBACK",
+      "type": "solution",
+      "title": "Unresolved Problem - Further Assistance Required",
+      "instructions": [
+        "Stop repeating steps that have not helped.",
+        "Save or back up important data where possible.",
+        "Record any error messages and the steps already attempted.",
+        "Consult the device or software manufacturer's official support, or a qualified technician.",
+        "Do not attempt repairs that require specialist knowledge."
+      ],
+      "status": "unresolved",
+      "message": "Basic troubleshooting did not resolve the problem. Further assistance may be required."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "project": "FixIt First - Your Everyday Problem Solver",
+  "problem": "Phone Storage Full",
+  "description": "A guided decision tree to help users identify what is occupying phone storage and safely free space.",
+  "common_causes": [
+    "Large photos and videos",
+    "Unused applications",
+    "Messaging-app media and attachments",
+    "Cached or temporary app files",
+    "Old downloads and offline content",
+    "System or app data growth"
+  ],
+  "start": "Q001",
+  "steps": [
+    {
+      "id": "Q001",
+      "type": "question",
+      "question": "Does the phone show a low-storage or storage-full warning?",
+      "yes": "Q002",
+      "no": "Q003"
+    },
+    {
+      "id": "Q002",
+      "type": "question",
+      "question": "Do photos or videos take up a large amount of storage?",
+      "yes": "S001",
+      "no": "Q004"
+    },
+    {
+      "id": "Q003",
+      "type": "question",
+      "question": "Are there apps or downloaded files you no longer need?",
+      "yes": "S002",
+      "no": "Q004"
+    },
+    {
+      "id": "Q004",
+      "type": "question",
+      "question": "Does your messaging app contain many large media files or attachments?",
+      "yes": "S003",
+      "no": "Q005"
+    },
+    {
+      "id": "Q005",
+      "type": "question",
+      "question": "Does the phone's storage settings show that app cache or temporary data is using substantial space?",
+      "yes": "S004",
+      "no": "Q006"
+    },
+    {
+      "id": "Q006",
+      "type": "question",
+      "question": "Is there content in the Downloads folder that you recognize and no longer need?",
+      "yes": "S005",
+      "no": "S006"
+    },
+    {
+      "id": "S001",
+      "type": "solution",
+      "title": "Review Photos and Videos",
+      "cause": "Photos and videos may be using much of the device storage.",
+      "instructions": [
+        "Open the phone's Photos or Gallery app and review large or unwanted items.",
+        "Back up important photos and videos before deleting local copies.",
+        "Use the device's built-in storage recommendations if available.",
+        "Check the Recently Deleted or Trash folder; items there may continue using space until permanently removed.",
+        "Only delete items you are sure you no longer need."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S002",
+      "type": "solution",
+      "title": "Remove Unused Apps and Downloads",
+      "cause": "Unused apps or downloaded content may occupy storage.",
+      "instructions": [
+        "Open Settings > Storage or the device's app-management screen.",
+        "Review apps and their storage sizes.",
+        "Uninstall apps you recognize and no longer use.",
+        "Review downloaded movies, music, maps, and documents in their relevant apps.",
+        "Avoid removing apps or files whose purpose you do not understand."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S003",
+      "type": "solution",
+      "title": "Review Messaging-App Media",
+      "cause": "Large photos, videos, voice notes, and attachments may be stored by messaging apps.",
+      "instructions": [
+        "Open the messaging app's storage or data-management settings.",
+        "Review large files and conversations.",
+        "Save important attachments before removing them.",
+        "Delete only media you no longer need.",
+        "Check whether the app offers automatic media-download controls and adjust them if useful."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S004",
+      "type": "solution",
+      "title": "Clear Safe App Cache Where Available",
+      "cause": "Temporary cached files may be taking up space.",
+      "instructions": [
+        "Open Settings > Apps and select an app you recognize.",
+        "Open its Storage section.",
+        "If available, select Clear cache, not Clear data or Clear storage.",
+        "Repeat only for apps where clearing cache is appropriate.",
+        "Be aware that cached content may be downloaded again later.",
+        "Do not clear app data unless you understand the consequences and have backed up needed information."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S005",
+      "type": "solution",
+      "title": "Review the Downloads Folder",
+      "cause": "Old downloaded files may be using storage.",
+      "instructions": [
+        "Open the Files or My Files app.",
+        "Open Downloads and sort or review files by size if possible.",
+        "Open files to confirm what they are before deleting.",
+        "Move important documents to a trusted backup location.",
+        "Delete only files you recognize and no longer need."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S006",
+      "type": "solution",
+      "title": "Use Built-in Storage Recommendations",
+      "cause": "The cause of storage use is not yet clear.",
+      "instructions": [
+        "Open Settings > Storage and review the storage breakdown.",
+        "Use the phone's built-in cleanup recommendations, if available.",
+        "Restart the phone after cleanup.",
+        "Check storage again to see which category is still using space.",
+        "Do not install unfamiliar cleaner apps or grant unnecessary permissions."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "Q_VERIFY",
+      "type": "question",
+      "question": "Did the suggested steps resolve the problem?",
+      "yes": "S_RESOLVED",
+      "no": "S_FALLBACK"
+    },
+    {
+      "id": "S_RESOLVED",
+      "type": "solution",
+      "title": "Problem Resolved",
+      "message": "Great! The problem appears to be resolved. Continue using the recommended maintenance practices.",
+      "status": "resolved"
+    },
+    {
+      "id": "S_FALLBACK",
+      "type": "solution",
+      "title": "Unresolved Problem - Further Assistance Required",
+      "instructions": [
+        "Stop repeating steps that have not helped.",
+        "Save or back up important data where possible.",
+        "Record any error messages and the steps already attempted.",
+        "Consult the device or software manufacturer's official support, or a qualified technician.",
+        "Do not attempt repairs that require specialist knowledge."
+      ],
+      "status": "unresolved",
+      "message": "Basic troubleshooting did not resolve the problem. Further assistance may be required."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "project": "FixIt First - Your Everyday Problem Solver",
+  "problem": "Wi-Fi Not Working",
+  "description": "A guided decision tree for identifying whether a Wi-Fi issue is caused by device settings, router status, signal strength, or an internet service problem.",
+  "common_causes": [
+    "Wi-Fi disabled or incorrect network selected",
+    "Router power or connection issue",
+    "Internet service outage",
+    "Temporary device network issue",
+    "Weak signal or interference",
+    "Device-specific network configuration problem"
+  ],
+  "start": "Q001",
+  "steps": [
+    {
+      "id": "Q001",
+      "type": "question",
+      "question": "Is Wi-Fi turned on and is the device connected to the intended network?",
+      "yes": "Q002",
+      "no": "S001"
+    },
+    {
+      "id": "Q002",
+      "type": "question",
+      "question": "Do other devices connected to the same Wi-Fi network also have no internet access?",
+      "yes": "Q003",
+      "no": "Q004"
+    },
+    {
+      "id": "Q003",
+      "type": "question",
+      "question": "Does the router show unusual warning lights or appear powered off?",
+      "yes": "S002",
+      "no": "S003"
+    },
+    {
+      "id": "Q004",
+      "type": "question",
+      "question": "Does the device show 'Connected, no internet' or a similar message?",
+      "yes": "S004",
+      "no": "Q005"
+    },
+    {
+      "id": "Q005",
+      "type": "question",
+      "question": "Does Wi-Fi work when the device is closer to the router?",
+      "yes": "S005",
+      "no": "Q006"
+    },
+    {
+      "id": "Q006",
+      "type": "question",
+      "question": "Can the device connect to another trusted Wi-Fi network?",
+      "yes": "S006",
+      "no": "S007"
+    },
+    {
+      "id": "S001",
+      "type": "solution",
+      "title": "Turn On Wi-Fi and Reconnect",
+      "cause": "Wi-Fi may be disabled or the device may be connected to the wrong network.",
+      "instructions": [
+        "Open the device's Wi-Fi settings and turn Wi-Fi on.",
+        "Check that Airplane mode is off.",
+        "Select the correct network name (SSID).",
+        "Enter the network password carefully.",
+        "If it still does not connect, choose Forget network and reconnect only if you know the correct password."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S002",
+      "type": "solution",
+      "title": "Check Router Power and Status",
+      "cause": "The router may be unplugged, switched off, or reporting a connection fault.",
+      "instructions": [
+        "Check that the router's power cable is firmly connected.",
+        "Check the router's indicator lights using its manual or manufacturer's guidance.",
+        "If it is safe and appropriate, restart the router using its normal power procedure.",
+        "Wait several minutes for it to reconnect.",
+        "Do not press the factory-reset button; this can erase network settings.",
+        "Contact the internet service provider if warning indicators remain."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S003",
+      "type": "solution",
+      "title": "Check for an Internet Service Outage",
+      "cause": "The router may be on but the internet service may be unavailable.",
+      "instructions": [
+        "Check the internet provider's official outage or service-status channel, using mobile data if needed.",
+        "Check whether the provider has sent a service notice.",
+        "Wait if an outage is confirmed.",
+        "Contact the provider if there is no outage notice and multiple devices remain offline."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S004",
+      "type": "solution",
+      "title": "Reconnect to the Network",
+      "cause": "The device may have a temporary network configuration or connection issue.",
+      "instructions": [
+        "Turn Wi-Fi off, wait a few seconds, and turn it on again.",
+        "Disconnect from the network and reconnect using the correct password.",
+        "Restart the device.",
+        "Check whether the device's date and time are set automatically.",
+        "If the issue continues, use the device's built-in network troubleshooter or official support guidance."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S005",
+      "type": "solution",
+      "title": "Improve Wi-Fi Signal",
+      "cause": "Distance, walls, or interference may weaken the wireless signal.",
+      "instructions": [
+        "Move closer to the router and test again.",
+        "Keep the router in an open, central location if possible.",
+        "Avoid placing it behind large objects or inside enclosed cabinets.",
+        "If available, try the router's other Wi-Fi band.",
+        "If signal remains weak throughout the area, ask the provider about coverage options."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S006",
+      "type": "solution",
+      "title": "Check the Device's Network Settings",
+      "cause": "The issue may be specific to the device or its network configuration.",
+      "instructions": [
+        "Restart the device.",
+        "Check for operating-system updates using official settings.",
+        "Run the built-in network troubleshooter if available.",
+        "If necessary, consider the device's network-reset option after reading its warning; saved Wi-Fi networks and related settings may be removed.",
+        "Reconnect using the correct network details."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S007",
+      "type": "solution",
+      "title": "Collect Details for Further Diagnosis",
+      "cause": "The device cannot connect reliably even to another trusted network.",
+      "instructions": [
+        "Check whether other nearby devices can use Wi-Fi.",
+        "Record the exact error message and when the problem began.",
+        "Restart the device and check for official system updates.",
+        "Contact the device manufacturer's support or a qualified technician.",
+        "If only one network is affected, contact that network's administrator or internet provider."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "Q_VERIFY",
+      "type": "question",
+      "question": "Did the suggested steps resolve the problem?",
+      "yes": "S_RESOLVED",
+      "no": "S_FALLBACK"
+    },
+    {
+      "id": "S_RESOLVED",
+      "type": "solution",
+      "title": "Problem Resolved",
+      "message": "Great! The problem appears to be resolved. Continue using the recommended maintenance practices.",
+      "status": "resolved"
+    },
+    {
+      "id": "S_FALLBACK",
+      "type": "solution",
+      "title": "Unresolved Problem - Further Assistance Required",
+      "instructions": [
+        "Stop repeating steps that have not helped.",
+        "Save or back up important data where possible.",
+        "Record any error messages and the steps already attempted.",
+        "Consult the device or software manufacturer's official support, or a qualified technician.",
+        "Do not attempt repairs that require specialist knowledge."
+      ],
+      "status": "unresolved",
+      "message": "Basic troubleshooting did not resolve the problem. Further assistance may be required."
+    }
+  ]
+}

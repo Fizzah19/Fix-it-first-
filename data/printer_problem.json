@@ -1,0 +1,228 @@
+{
+  "project": "FixIt First - Your Everyday Problem Solver",
+  "problem": "Printer Does Not Print",
+  "description": "A guided decision tree for checking printer power, paper, supplies, connection, print queue, settings, and printer-side faults.",
+  "common_causes": [
+    "Printer is off or not ready",
+    "Paper jam or paper-feed issue",
+    "Printer warning or cartridge issue",
+    "USB or Wi-Fi connection problem",
+    "Incorrect printer selected",
+    "Stuck print queue",
+    "Insufficient paper, ink, or toner",
+    "Document or print-setting problem",
+    "Driver or hardware fault"
+  ],
+  "start": "Q001",
+  "steps": [
+    {
+      "id": "Q001",
+      "type": "question",
+      "question": "Is the printer powered on and showing that it is ready?",
+      "yes": "Q002",
+      "no": "S001"
+    },
+    {
+      "id": "Q002",
+      "type": "question",
+      "question": "Does the printer show an error, warning light, or message?",
+      "yes": "Q003",
+      "no": "Q004"
+    },
+    {
+      "id": "Q003",
+      "type": "question",
+      "question": "Does the printer report a paper jam or an empty paper tray?",
+      "yes": "S002",
+      "no": "S003"
+    },
+    {
+      "id": "Q004",
+      "type": "question",
+      "question": "Is the printer connected to the same Wi-Fi network as the computer, or properly connected by USB?",
+      "yes": "Q005",
+      "no": "S004"
+    },
+    {
+      "id": "Q005",
+      "type": "question",
+      "question": "Is the correct printer selected in the print dialog?",
+      "yes": "Q006",
+      "no": "S005"
+    },
+    {
+      "id": "Q006",
+      "type": "question",
+      "question": "Is the document stuck in the print queue?",
+      "yes": "S006",
+      "no": "Q007"
+    },
+    {
+      "id": "Q007",
+      "type": "question",
+      "question": "Does the printer have sufficient paper and ink or toner?",
+      "yes": "Q008",
+      "no": "S007"
+    },
+    {
+      "id": "Q008",
+      "type": "question",
+      "question": "Can the printer print a built-in test page or status page?",
+      "yes": "S008",
+      "no": "S009"
+    },
+    {
+      "id": "S001",
+      "type": "solution",
+      "title": "Check Printer Power",
+      "cause": "The printer may be switched off or not receiving power.",
+      "instructions": [
+        "Check that the power cable is securely connected to the printer and outlet.",
+        "Make sure the outlet or power strip is switched on.",
+        "Use the printer's power button and wait for its startup process to finish.",
+        "Check the display or status lights for a ready indication.",
+        "If it does not power on, consult the manufacturer's support guidance."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S002",
+      "type": "solution",
+      "title": "Resolve Paper or Jam Warnings",
+      "cause": "The printer may have no paper, incorrectly loaded paper, or a paper jam.",
+      "instructions": [
+        "Follow the printer's screen or manual for the exact warning.",
+        "Check that paper is loaded in the correct tray and guides are adjusted.",
+        "If there is a jam, follow the manufacturer's removal instructions and do not pull forcefully.",
+        "Remove torn scraps only as directed by the manual.",
+        "Close all access panels and retry printing."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S003",
+      "type": "solution",
+      "title": "Read the Printer's Error Message",
+      "cause": "A warning may indicate ink, toner, cover, cartridge, or hardware status.",
+      "instructions": [
+        "Read the full error message on the printer or computer.",
+        "Check the printer manual or manufacturer's official support page for that message.",
+        "Make only the recommended checks, such as closing a cover or checking a cartridge.",
+        "Do not force cartridges or printer parts into place.",
+        "If the warning remains, contact manufacturer support."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S004",
+      "type": "solution",
+      "title": "Reconnect the Printer",
+      "cause": "The printer may be disconnected from the computer or network.",
+      "instructions": [
+        "For USB, check both ends of the cable and try another suitable USB port.",
+        "For Wi-Fi, confirm the printer and computer are on the intended network.",
+        "Restart the printer and computer.",
+        "Use the printer's official setup utility or operating-system settings to reconnect.",
+        "Do not share network passwords with untrusted setup tools."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S005",
+      "type": "solution",
+      "title": "Select the Correct Printer",
+      "cause": "The print job may be going to a different or unavailable printer.",
+      "instructions": [
+        "Open the document's Print menu.",
+        "Check the selected printer name.",
+        "Select the printer you intend to use.",
+        "Check that it is not set to Print to PDF or another virtual printer unless intended.",
+        "Try printing a simple test document."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S006",
+      "type": "solution",
+      "title": "Clear a Stuck Print Queue",
+      "cause": "A paused or stuck print job may block later jobs.",
+      "instructions": [
+        "Open the printer queue from your computer's printer settings.",
+        "Check whether printing is paused or the printer is offline.",
+        "Cancel only jobs you recognize as stuck or no longer needed.",
+        "Wait for the queue to clear, then send one small test job.",
+        "If jobs remain stuck, restart the printer and computer before seeking official support."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S007",
+      "type": "solution",
+      "title": "Check Paper and Ink or Toner",
+      "cause": "The printer may not have the supplies needed to complete the job.",
+      "instructions": [
+        "Check the paper tray and load compatible paper if needed.",
+        "Check the printer's ink or toner status.",
+        "Replace supplies only with compatible products and follow the printer manual.",
+        "Do not touch sensitive internal components.",
+        "Retry with a simple test page."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S008",
+      "type": "solution",
+      "title": "Check the Original Document or Print Settings",
+      "cause": "The printer can print a test page, so the issue may be related to the document or its settings.",
+      "instructions": [
+        "Try printing a different small document.",
+        "Check page size, orientation, colour, and page-range settings.",
+        "Save or export the document to a common format such as PDF and try again.",
+        "If only one document fails, check that file in its original application."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S009",
+      "type": "solution",
+      "title": "Check Printer Software or Hardware",
+      "cause": "The printer cannot complete its own test page, suggesting a printer-side issue.",
+      "instructions": [
+        "Restart the printer and check its display for a specific error.",
+        "Consult the manufacturer's official troubleshooting guide for the model.",
+        "Check for an official driver or firmware update if the manufacturer recommends one.",
+        "Do not install drivers from unofficial download sites.",
+        "Arrange qualified service if the printer still cannot print a test page."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "Q_VERIFY",
+      "type": "question",
+      "question": "Did the suggested steps resolve the problem?",
+      "yes": "S_RESOLVED",
+      "no": "S_FALLBACK"
+    },
+    {
+      "id": "S_RESOLVED",
+      "type": "solution",
+      "title": "Problem Resolved",
+      "message": "Great! The problem appears to be resolved. Continue using the recommended maintenance practices.",
+      "status": "resolved"
+    },
+    {
+      "id": "S_FALLBACK",
+      "type": "solution",
+      "title": "Unresolved Problem - Further Assistance Required",
+      "instructions": [
+        "Stop repeating steps that have not helped.",
+        "Save or back up important data where possible.",
+        "Record any error messages and the steps already attempted.",
+        "Consult the device or software manufacturer's official support, or a qualified technician.",
+        "Do not attempt repairs that require specialist knowledge."
+      ],
+      "status": "unresolved",
+      "message": "Basic troubleshooting did not resolve the problem. Further assistance may be required."
+    }
+  ]
+}

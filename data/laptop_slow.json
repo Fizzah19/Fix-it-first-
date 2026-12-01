@@ -1,0 +1,217 @@
+{
+  "project": "FixIt First - Your Everyday Problem Solver",
+  "problem": "Laptop Running Slowly",
+  "description": "A guided decision tree for identifying common causes of slow laptop performance and trying safe first-line solutions.",
+  "common_causes": [
+    "Too many startup applications",
+    "Low available storage",
+    "Too many running apps or browser tabs",
+    "Overheating or blocked ventilation",
+    "Pending operating-system updates",
+    "Malware or unwanted software",
+    "A malfunctioning application",
+    "Hardware limitations or drive problems"
+  ],
+  "start": "Q001",
+  "steps": [
+    {
+      "id": "Q001",
+      "type": "question",
+      "question": "Is the laptop slow mainly during startup or immediately after signing in?",
+      "yes": "Q002",
+      "no": "Q003"
+    },
+    {
+      "id": "Q002",
+      "type": "question",
+      "question": "Do several non-essential apps open automatically when the laptop starts?",
+      "yes": "S001",
+      "no": "Q004"
+    },
+    {
+      "id": "Q003",
+      "type": "question",
+      "question": "Is the laptop's available storage space very low?",
+      "yes": "S002",
+      "no": "Q005"
+    },
+    {
+      "id": "Q004",
+      "type": "question",
+      "question": "Does the laptop become slow when many apps or browser tabs are open?",
+      "yes": "S003",
+      "no": "Q005"
+    },
+    {
+      "id": "Q005",
+      "type": "question",
+      "question": "Does the laptop feel unusually hot, or does its fan run loudly for long periods?",
+      "yes": "S004",
+      "no": "Q006"
+    },
+    {
+      "id": "Q006",
+      "type": "question",
+      "question": "Are operating-system updates available or waiting to install?",
+      "yes": "S005",
+      "no": "Q007"
+    },
+    {
+      "id": "Q007",
+      "type": "question",
+      "question": "Have you noticed suspicious pop-ups, unfamiliar apps, or security warnings?",
+      "yes": "S006",
+      "no": "Q008"
+    },
+    {
+      "id": "Q008",
+      "type": "question",
+      "question": "Does the slowdown happen mainly in one particular application?",
+      "yes": "S007",
+      "no": "S008"
+    },
+    {
+      "id": "S001",
+      "type": "solution",
+      "title": "Manage Startup Applications",
+      "cause": "Too many applications launching automatically.",
+      "instructions": [
+        "Save your work and open Task Manager with Ctrl + Shift + Esc.",
+        "Open Startup apps and review the listed programs.",
+        "Disable only non-essential apps you recognize and do not need at startup.",
+        "Do not disable security software or unfamiliar system components.",
+        "Restart the laptop and check whether startup is faster."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S002",
+      "type": "solution",
+      "title": "Free Up Storage Space",
+      "cause": "The system drive may have too little free space.",
+      "instructions": [
+        "Open Settings > System > Storage.",
+        "Review which categories are using the most space.",
+        "Use built-in temporary-file cleanup tools.",
+        "Uninstall apps you recognize and no longer use.",
+        "Move personal files only after backing them up.",
+        "Do not delete unfamiliar Windows or application folders."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S003",
+      "type": "solution",
+      "title": "Reduce Running Applications",
+      "cause": "Many open applications or tabs may be using CPU or memory.",
+      "instructions": [
+        "Save your work in open applications.",
+        "Close apps and browser tabs you are not using.",
+        "Open Task Manager and review CPU, Memory, and Disk usage.",
+        "If one familiar app is using unusually high resources, close and reopen it.",
+        "Restart the laptop if performance remains poor."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S004",
+      "type": "solution",
+      "title": "Check for Overheating",
+      "cause": "Heat or blocked ventilation may cause performance to drop.",
+      "instructions": [
+        "Place the laptop on a hard, flat surface.",
+        "Make sure air vents are not covered by fabric or objects.",
+        "Close demanding apps and allow the laptop to cool.",
+        "Avoid using it on beds, blankets, or pillows.",
+        "If overheating continues, arrange a qualified inspection of the cooling system."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S005",
+      "type": "solution",
+      "title": "Check System Updates",
+      "cause": "Outdated or incomplete system updates may contribute to performance or stability issues.",
+      "instructions": [
+        "Save your work and connect the laptop to reliable power and internet.",
+        "Open Settings > Windows Update.",
+        "Check for updates and install appropriate updates from Windows Update.",
+        "Restart if prompted.",
+        "If an update repeatedly fails, note the error code and consult official support."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S006",
+      "type": "solution",
+      "title": "Run a Security Scan",
+      "cause": "Unwanted software or malware may affect performance.",
+      "instructions": [
+        "Open Windows Security > Virus & threat protection.",
+        "Update security definitions if available.",
+        "Run a full scan.",
+        "Follow Windows Security's recommended actions for detected threats.",
+        "Avoid suspicious downloads and pop-ups.",
+        "If warnings or unusual activity continue, seek trusted technical support."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S007",
+      "type": "solution",
+      "title": "Troubleshoot the Specific Application",
+      "cause": "One application may be outdated, overloaded, or malfunctioning.",
+      "instructions": [
+        "Close and reopen the application.",
+        "Check for updates from the application's official update feature or website.",
+        "Restart the laptop.",
+        "Check the application's official system requirements.",
+        "Use its repair option if available.",
+        "Back up important app data before resetting or reinstalling it."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "S008",
+      "type": "solution",
+      "title": "Perform General Performance Checks",
+      "cause": "The cause has not been identified by the earlier questions.",
+      "instructions": [
+        "Save your work and restart the laptop.",
+        "Review CPU, Memory, and Disk usage in Task Manager.",
+        "Check available storage and pending updates.",
+        "Make sure the vents are unobstructed.",
+        "Note when the slowdown occurs and any error messages."
+      ],
+      "next": "Q_VERIFY"
+    },
+    {
+      "id": "Q_VERIFY",
+      "type": "question",
+      "question": "Did the suggested steps resolve the problem?",
+      "yes": "S_RESOLVED",
+      "no": "S_FALLBACK"
+    },
+    {
+      "id": "S_RESOLVED",
+      "type": "solution",
+      "title": "Problem Resolved",
+      "message": "Great! The problem appears to be resolved. Continue using the recommended maintenance practices.",
+      "status": "resolved"
+    },
+    {
+      "id": "S_FALLBACK",
+      "type": "solution",
+      "title": "Unresolved Problem - Further Assistance Required",
+      "instructions": [
+        "Stop repeating steps that have not helped.",
+        "Save or back up important data where possible.",
+        "Record any error messages and the steps already attempted.",
+        "Consult the device or software manufacturer's official support, or a qualified technician.",
+        "Do not attempt repairs that require specialist knowledge."
+      ],
+      "status": "unresolved",
+      "message": "Basic troubleshooting did not resolve the problem. Further assistance may be required."
+    }
+  ]
+}
