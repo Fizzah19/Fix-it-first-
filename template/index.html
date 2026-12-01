@@ -1,1 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FixIt First | Your Everyday Problem Solver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">FixIt First</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Problems</a>
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+    <main id="home">
+
+        <section class="hero">
+
+            <h1>Technology Problems?</h1>
+
+            <h2>Let's Fix It First.</h2>
+
+            <p>
+                Simple, step-by-step solutions
+                to your everyday technology problems.
+            </p>
+
+            <a href="#categories" class="start-button">
+                Get Started
+            </a>
+
+        </section>
+
+        <!-- Problem Categories -->
+        <section id="categories">
+
+            <h2>What can we help you fix today?</h2>
+
+            <p class="subtitle">
+                Select a category to begin troubleshooting.
+            </p>
+
+            <div class="category-container">
+
+                <button class="category-card"
+                        onclick="startDiagnosis('laptop')">
+                    <span class="category-icon">💻</span>
+                    <h3>Laptop Problems</h3>
+                    <p>Slow performance and startup issues.</p>
+                </button>
+
+                <button class="category-card"
+                        onclick="startDiagnosis('phone')">
+                    <span class="category-icon">📱</span>
+                    <h3>Phone Problems</h3>
+                    <p>Storage and common phone issues.</p>
+                </button>
+
+                <button class="category-card"
+                        onclick="startDiagnosis('wifi')">
+                    <span class="category-icon">📶</span>
+                    <h3>Internet Problems</h3>
+                    <p>Wi-Fi and connection issues.</p>
+                </button>
+
+                <button class="category-card"
+                        onclick="startDiagnosis('printer')">
+                    <span class="category-icon">🖨️</span>
+                    <h3>Printer Problems</h3>
+                    <p>Printing and connection issues.</p>
+                </button>
+
+                <button class="category-card"
+                        onclick="startDiagnosis('files')">
+                    <span class="category-icon">📁</span>
+                    <h3>File Problems</h3>
+                    <p>Files that won't open or load.</p>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Troubleshooting Questions -->
+        <section id="diagnosis" hidden>
+
+            <h2 id="question"></h2>
+
+            <div id="options"></div>
+
+        </section>
+
+        <!-- Final Solution -->
+        <section id="solution" hidden>
+
+            <h2 id="solution-title"></h2>
+
+            <ol id="instructions"></ol>
+
+        </section>
+
+        <button id="restart"
+                onclick="location.reload()"
+                hidden>
+            Back to Home
+        </button>
+
+    </main>
+
+    <footer>
+        <p>FixIt First © 2026 | Your Everyday Problem Solver</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
+
 
