@@ -1,1 +1,206 @@
+/* General settings */
 
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f6f5fc;
+    color: #292442;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #29234d;
+    color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Homepage introduction */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #e8e5ff, #dceeff);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+.hero h2 {
+    font-size: 34px;
+    color: #6654bd;
+    margin-top: 5px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.start-button {
+    display: inline-block;
+    background: #6654bd;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* Category section */
+
+#categories {
+    text-align: center;
+    padding: 55px 8%;
+}
+
+#categories h2 {
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e6e2f2;
+    padding: 30px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #292442;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000012;
+    border-color: #6654bd;
+}
+
+.category-icon {
+    font-size: 40px;
+}
+
+.category-card h3 {
+    color: #6654bd;
+}
+
+.category-card p {
+    color: #777;
+}
+
+/* Diagnostic sections */
+
+#diagnosis,
+#solution {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+}
+
+#diagnosis h2,
+#solution h2 {
+    text-align: center;
+}
+
+#options button,
+#restart {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 9px;
+    background: #6654bd;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#options button:hover,
+#restart:hover {
+    background: #4c3c9e;
+}
+
+#instructions li {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #29234d;
+    color: white;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    #diagnosis,
+    #solution {
+        margin: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+}
